@@ -1,11 +1,12 @@
 import uvicorn
 from fastapi import FastAPI
-from shared_reminders.routers import health
+from shared_reminders.routers import health, reminders
 
 app = FastAPI(title="Shared Reminders", version="0.1.0")
 
 # Register route modules
 app.include_router(health.router)
+app.include_router(reminders.router)
 
 @app.get("/")
 def read_root():

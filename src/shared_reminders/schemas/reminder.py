@@ -11,4 +11,12 @@ class ReminderCreate(ReminderBase):
     """Payload required when creating a new reminder."""
     pass 
 
-class ItemUpdate()
+class ReminderUpdate(BaseModel):
+    # All fields optional for partial updates (PATCH)
+    title: str | None = None
+    description: str | None = None
+    date_created: date | None = None
+
+class ReminderResponse(ReminderBase):
+    id: int
+
